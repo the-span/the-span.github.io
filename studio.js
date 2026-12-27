@@ -1,5 +1,5 @@
 import {locale,bindEditions,localize,dict,previewLink} from './language.js?v=4'
-import {compose} from './post.js?v=2'
+import {compose} from './post.js?v=3'
 import {cardLink,greetings,decode,hourNames as hours,seasonNames as seasons} from './postcards.js'
 import {places,tracks,verses} from './places.js'
 import {icon} from './icons.js'
@@ -132,6 +132,7 @@ async function toggle(){
  if(deadline&&Date.now()>=deadline)setTimer(0)
  playing=true;showPlay()
  try{await audio.begin(state.levels,state.volume,status=>{
+  if(playing&&(!status||status==='partial'))counted('listen')
   if(status==='error'||status==='interrupted')pause()
   if(status||['loading','silent','partial'].includes(msg))message(status,true)
  })}catch{pause();message('error',true)}
@@ -314,3 +315,5 @@ function gift(){
 }
 window.addEventListener('hashchange',gift)
 gift()
+
+function counted(kind,scene=null){window.dispatchEvent(new CustomEvent("span-action",{detail:{kind,scene}}))}

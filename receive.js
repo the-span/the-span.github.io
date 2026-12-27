@@ -1,7 +1,7 @@
 import {locale,remember,localize,home} from './language.js?v=2'
 import {places} from './places.js'
 import {artID,decode,encode,scene} from './postcards.js'
-import {decorate} from './post.js?v=2'
+import {decorate} from './post.js?v=3'
 import {icon} from './icons.js'
 import * as audio from './audio.js'
 const $=s=>document.querySelector(s)
@@ -56,6 +56,7 @@ play.onclick=async()=>{
  if(!volume){notice='silent';controls();level.focus();return}
  playing=true;controls()
  try{await audio.begin(mix.levels,volume,s=>{
+  if(playing&&(!s||s==='partial'))counted('listen')
   if(s==='error'||s==='interrupted')pause()
   notice=s;controls()
  })}catch{pause();notice='error';controls()}
@@ -69,3 +70,5 @@ document.addEventListener('keydown',e=>{
 document.querySelectorAll('[data-lang]').forEach((el,i)=>el.onclick=()=>{remember(i);language(i)})
 language(lang)
 document.documentElement.classList.remove('translating')
+
+function counted(kind,scene=null){window.dispatchEvent(new CustomEvent("span-action",{detail:{kind,scene}}))}

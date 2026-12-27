@@ -31,7 +31,8 @@ async function toggle(){
  playing=true;buttonState()
  try{
   await audio.begin(levels[index],gain,s=>{
-   if(s==='error'||s==='interrupted')pause()
+   if(playing&&(!s||s==='partial'))counted('listen')
+  if(s==='error'||s==='interrupted')pause()
    message(s)
   })
  }catch{pause();message('error')}
@@ -144,18 +145,20 @@ function fallback(url){
  $('#feedback').textContent=w('manual')
 }
 $('#copy').onclick=async()=>{
- const url=shareURL
- try{await navigator.clipboard.writeText(url);if(shareURL===url)$('#feedback').textContent=w('copied')}
+ const url=shareURL,selected=current().slug
+ try{await navigator.clipboard.writeText(url);counted('copy',selected);if(shareURL===url)$('#feedback').textContent=w('copied')}
  catch{fallback(url)}
 }
 if(navigator.share){
  $('#share').hidden=false
  $('#share').onclick=async()=>{
-  const url=shareURL
-  try{await navigator.share({title:document.title,url})}
+  const url=shareURL,selected=current().slug
+  try{await navigator.share({title:document.title,url});counted('share',selected)}
   catch(e){if(e.name!=='AbortError')fallback(url)}
  }
 }
 window.addEventListener('pagehide',pause)
 if(solo)window.addEventListener('hashchange',()=>location.reload())
 slider($('#volume'),gain);render()
+
+function counted(kind,scene=current().slug){window.dispatchEvent(new CustomEvent("span-action",{detail:{kind,scene}}))}

@@ -37,16 +37,16 @@ export function compose(root,state){
   status.textContent=w('Select the link and copy it.','Выдели ссылку и скопируй её.')
  }
  const copy=add('copy',w('Copy link','Скопировать ссылку'),async()=>{
-  const url=shareURL
+  const url=shareURL,selected=artID(state)
   try{
-   await navigator.clipboard.writeText(url)
+   await navigator.clipboard.writeText(url);counted('copy',selected)
    if(url===shareURL){status.textContent=w('Link copied','Ссылка скопирована');status.scrollIntoView({block:'nearest'})}
   }catch{manual(url)}
  })
  copy.className='primary'
  if(navigator.share)add('share',w('Share','Поделиться'),async()=>{
-  const url=shareURL
-  try{await navigator.share({title:w('A sound postcard · The Span','Звуковая открытка · The Span'),url})}
+  const url=shareURL,selected=artID(state)
+  try{await navigator.share({title:w('A sound postcard · The Span','Звуковая открытка · The Span'),url});counted('share',selected)}
   catch(e){if(e.name!=='AbortError')manual(url)}
  })
  field.oninput=()=>{
@@ -59,3 +59,5 @@ export function compose(root,state){
  }
  field.oninput()
 }
+
+function counted(kind,scene=artID(state)){window.dispatchEvent(new CustomEvent("span-action",{detail:{kind,scene}}))}
