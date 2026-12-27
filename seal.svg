@@ -1,0 +1,9 @@
+<svg viewBox="0 0 162 95" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#97521e">
+<g transform="rotate(-13 110 46)"><circle cx="110" cy="47" r="44"/><circle cx="110" cy="47" r="40" stroke-width=".7"/>
+<path id="arc" d="M80 48a30 30 0 0 1 60 0" stroke="none"/>
+<text font-family="Georgia,serif" font-size="10" letter-spacing="2.1" fill="#97521e" stroke="none"><textPath href="#arc" startOffset="50%" text-anchor="middle">THE SPAN</textPath></text>
+<path d="M85 54Q110 25 135 54 M92 54Q110 37 128 54 M91 59h38 M99 64h22"/>
+<path fill="#97521e" d="M110 27q0 6 4 6-4 0-4 6 0-6-4-6 4 0 4-6Z"/>
+<circle cx="110" cy="74" r="1.5"/></g>
+<path id="wave" d="M1 43q12-6 24 0t24 0 24 0 24 0" stroke-width="1.2"/><use href="#wave" y="6"/><use href="#wave" y="12"/><use href="#wave" y="18"/>
+</svg>
