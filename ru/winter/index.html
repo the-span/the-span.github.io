@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Зимние письма · The Span</title><meta name="description" content="Три акварели, которые можно услышать и отправить тому, по кому скучаешь.">
+<meta name="theme-color" content="#faf5ea"><meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://thespan.studio/ru/winter/">
+<link rel="alternate" hreflang="x-default" href="https://thespan.studio/winter/">
+<link rel="alternate" hreflang="ru" href="https://thespan.studio/ru/winter/">
+<link rel="alternate" hreflang="en" href="https://thespan.studio/en/winter/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="The Span">
+<meta property="og:title" content="Зимние письма · The Span"><meta property="og:description" content="Три акварели, которые можно услышать и отправить тому, по кому скучаешь.">
+<meta property="og:url" content="https://thespan.studio/ru/winter/"><meta property="og:image" content="https://thespan.studio/winter/river.jpg">
+<meta property="og:image:alt" content="До первых шагов"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.png"><link rel="preload" href="/winter/river.jpg" as="image">
+<link rel="stylesheet" href="/paper.css?v=3"><link rel="stylesheet" href="/winter.css">
+<script type="module" src="/winter.js"></script>
+</head>
+<body data-letter="-1">
+<header><a href="/ru/" class="brand"><img src="/name.svg" alt="The Span"></a>
+<nav><a id="library" href="/ru/#soundscapes" data-w="library">Фонотека</a>
+<div class="langs"><a lang="en" data-lang="en" href="/en/winter/" aria-label="English">EN</a><span>/</span><a lang="ru" data-lang="ru" href="/ru/winter/" aria-label="Русский">RU</a></div></nav></header>
+<script>for(const a of document.querySelectorAll('[data-lang]'))a.hash=location.hash</script>
+<main>
+<section class="preface">
+<div class="eyebrow"><span data-w="season">Коллекция № 01   ·   Зима 2026–27</span></div>
+<h1>Зимние письма</h1>
+<p data-w="sub">Три акварели, которые можно услышать и отправить тому, по кому скучаешь.</p>
+</section>
+<div class="turn"><button id="before" aria-label="Previous">‹</button><span id="folio">01　/　03</span><button id="after" aria-label="Next">›</button></div>
+<section class="print" aria-labelledby="name">
+<div class="landscape"><img id="scene" width="1774" height="887" fetchpriority="high" src="/winter/river.jpg" alt="До первых шагов"></div>
+<div class="lower">
+<div class="inscription"><span id="number">01　·　Рассвет</span>
+<h2 id="name">До первых шагов</h2><p id="verse" dir="auto">Подо льдом река всё ещё не спит.</p></div>
+<img class="seal" width="154" height="118" src="/seal.svg" alt="">
+</div>
+</section>
+<p id="bad" role="alert" data-w="invalid" hidden>Ссылка неполная. Попроси прислать её целиком. Сейчас здесь исходная акварель и её звучание.</p>
+<div class="actions">
+<button class="primary" id="listen" data-w="play">Слушать</button>
+<input id="volume" type="range" min="0" max="100" value="34" aria-label="Громкость">
+<button class="outline" id="write">Написать письмо</button>
+</div>
+<p id="status" role="status"></p>
+<details><summary><span id="sounds">Река, ветер, птицы и дальний колокол</span><span id="adjust" data-w="layers">Настроить звук</span></summary>
+<div id="layers"></div><button id="reset" data-w="reset">Как в оригинале</button></details>
+<section class="selection"><h2 class="eyebrow" data-w="choose">Выбери письмо</h2><div class="thumbnails"><button data-index="0" aria-pressed="true"><img src="/winter/river.jpg" alt=""><span>01　·　Рассвет</span><b>До первых шагов</b></button><button data-index="1" aria-pressed="false"><img src="/winter/letter.jpg" alt=""><span>02　·　Сумерки</span><b>Свет в окне</b></button><button data-index="2" aria-pressed="false"><img src="/winter/midnight.jpg" alt=""><span>03　·　Ночь</span><b>Без минуты полночь</b></button></div></section>
+<a href="/ru/winter/" class="all" data-w="return">Все три письма</a>
+</main>
+<footer><a href="/ru/">© 2026 The Span</a><em>Человек и искусственный интеллект. В партнёрстве.</em><a href="/ru/studio/" data-w="studio">The Span</a></footer>
+<dialog id="compose" aria-labelledby="composeTitle">
+<div class="modalhead"><h2 id="composeTitle">Написать письмо</h2><button id="close" aria-label="Закрыть">×</button></div>
+<img id="proof" src="/winter/river.jpg" alt="">
+<label for="note" data-w="label">Пара слов для близкого человека</label>
+<textarea id="note" rows="2" dir="auto" maxlength="100"></textarea>
+<div class="line"><button id="suggest" data-w="use">Взять эту фразу</button><span id="count">0 / 100</span></div>
+<p data-w="disclosure">Записка хранится в ссылке. Её прочтёт любой, у кого есть ссылка целиком, включая часть после #.</p>
+<div class="send"><button class="primary" id="copy" data-w="copy">Скопировать ссылку</button><button id="share" data-w="share" hidden>Поделиться</button><a id="preview" rel="noopener noreferrer" target="_blank" data-w="preview">Предпросмотр</a></div>
+<div role="status" id="feedback"></div><input id="url" aria-label="Ссылка на письмо" readonly hidden>
+</dialog>
+</body></html>

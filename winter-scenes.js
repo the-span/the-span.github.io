@@ -1,0 +1,37 @@
+// The mix uses the original twelve locally served Soundscapes layers, in v1 order.
+export const winter=[
+ {slug:'river',place:0,light:[3,0],levels:[58,19,13,0,0,0,0,0,0,14,0,0],
+  title:['Before the first footsteps','До первых шагов'],hour:['Dawn','Рассвет'],
+  line:['The river is still awake beneath the ice.','Подо льдом река всё ещё не спит.'],
+  sounds:['River, wind, birds and a distant bell','Река, ветер, птицы и дальний колокол'],
+  wish:['I wish we could stand on this bridge together for a while.','Хочется немного постоять с тобой на этом мосту.']},
+ {slug:'letter',place:5,light:[3,2],levels:[0,12,0,0,61,24,39,13,0,0,0,0],
+  title:['A light in the window','Свет в окне'],hour:['Dusk','Сумерки'],
+  line:['The coffee is ready. I left you the chair by the fire.','Кофе готов. Твоё кресло у огня свободно.'],
+  sounds:['Fire, pencil, pages, wind and a clock','Огонь, карандаш, страницы, ветер и часы'],
+  wish:['If you were here, we’d let the coffee go cold talking.','Вот бы сейчас заболтаться с тобой и забыть про кофе.']},
+ {slug:'midnight',place:6,light:[3,3],levels:[0,27,42,0,0,0,0,9,36,0,0,0],
+  title:['One minute to midnight','Без минуты полночь'],hour:['Night','Ночь'],
+  line:['A bell rings out. A little more light in the world.','Удар колокола. И в мире чуть больше света.'],
+  sounds:['Wind, bell, clock and piano','Ветер, колокол, часы и клавиши'],
+  wish:['May the new year bring us more evenings together.','Пусть в новом году у нас будет больше вечеров вместе.']}
+]
+export const words={studio:['The studio','Студия'],
+ heading:['Winter Letters','Зимние письма'], season:['Collection № 01   ·   Winter 2026–27','Коллекция № 01   ·   Зима 2026–27'],
+ sub:['Three watercolours to listen to and send to someone you miss.','Три акварели, которые можно услышать и отправить тому, по кому скучаешь.'],
+ library:['Soundscapes','Фонотека'],intro:['A winter letter for you','Тебе зимнее письмо'],
+ choose:['Choose a letter','Выбери письмо'],play:['Listen','Слушать'],pause:['Pause','Пауза'],volume:['Volume','Громкость'],
+ write:['Write a letter','Написать письмо'],reply:['Send a letter of your own','Написать своё письмо'],preview:['Preview','Предпросмотр'],
+ return:['All three letters','Все три письма'],open:['Mix the sounds in Soundscapes','Настроить звук в Фонотеке'],
+ layers:['Mix the sounds','Настроить звук'],reset:['Original mix','Как в оригинале'],
+ close:['Close','Закрыть'],label:['A few words for someone dear','Пара слов для близкого человека'],
+ use:['Use this greeting','Взять эту фразу'],disclosure:['Anyone with the full link can read your note. Text stays in the link. Copy everything, including the part after #.','Записка хранится в ссылке. Её прочтёт любой, у кого есть ссылка целиком, включая часть после #.'],
+ copy:['Copy link','Скопировать ссылку'],share:['Share','Поделиться'],copied:['Link copied. Your letter is ready.','Ссылка скопирована. Письмо готово.'],
+ manual:['Select and copy the full link.','Выдели и скопируй ссылку целиком.'],url:['Letter link','Ссылка на письмо'],
+ missing:['Choose at least one sound.','Оставь хотя бы один звук.'],bad:['Please use plain text.','Используй простой текст.'],
+ invalid:['This link is incomplete. Ask the sender for the full link. The original painting and mix are shown here.','Ссылка неполная. Попроси прислать её целиком. Сейчас здесь исходная акварель и её звучание.'],
+ loading:['Tuning in…','Загружаем звуки…'],silent:['Turn up the volume to listen.','Прибавь громкость, чтобы послушать.'],
+ error:['Sound could not load. Press Listen to try again.','Звук не загрузился. Нажми «Слушать» ещё раз.'],
+ partial:['Some sounds could not load. Pause and play to retry.','Часть звуков не загрузилась. Нажми паузу и включи снова.'],
+ interrupted:['Playback paused. Press Listen to resume.','Звук прервался. Нажми «Слушать», чтобы продолжить.']
+}
