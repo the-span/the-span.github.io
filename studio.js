@@ -1,4 +1,4 @@
-import {locale,remember,localize,dict,previewLink} from './language.js?v=2'
+import {locale,bindEditions,localize,dict,previewLink} from './language.js?v=3'
 import {compose} from './post.js?v=2'
 import {cardLink,greetings,decode,hourNames as hours,seasonNames as seasons} from './postcards.js'
 import {places,tracks,verses} from './places.js'
@@ -168,7 +168,7 @@ places.forEach((p,i)=>{
 $('#reset').onclick=()=>{const r=state.records.find(m=>m.id===state.chosen);if(!r)state.light=null;select(state.place,r)}
 $('#start').onclick=()=>{if(!playing)toggle();if(location.hash!=='#soundscapes')location.hash='soundscapes';$('#soundscapes').scrollIntoView()}
 $('#play').onclick=$('#focusPlay').onclick=toggle
-for(const b of all('[data-lang]'))b.onclick=()=>{setLanguage(b.lang==='ru'?1:0);remember(state.lang);persist()}
+bindEditions(n=>{setLanguage(n);persist()})
 for(const b of all('[data-step]'))b.onclick=()=>step(+b.dataset.step)
 function wake(){clearTimeout(hideTimer);focus.classList.remove('hide');if(focus.open&&!modal.open)hideTimer=setTimeout(()=>focus.classList.add('hide'),3200)}
 $('#picture').onclick=()=>{

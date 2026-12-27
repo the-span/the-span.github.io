@@ -51,7 +51,8 @@ export function localize(n,section){
  document.documentElement.lang=code
  const data=edition[section]
  for(const b of document.querySelectorAll('[data-lang]')){
-  b.setAttribute('aria-pressed',String(b.lang===code))
+  if(b.tagName==='A')b.setAttribute('aria-current',b.lang===code?'page':'false')
+  else b.setAttribute('aria-pressed',String(b.lang===code))
   b.setAttribute('aria-label',b.lang==='ru'?'Русский':'English')
  }
  if(!data)return
@@ -89,4 +90,18 @@ export const dict={
  partial:['Some sounds could not load. Pause and play to retry.','Часть звуков не загрузилась. Нажми паузу и включи снова.'],interrupted:['Playback interrupted. Press Play to resume.','Звук прервался. Нажми «Слушать», чтобы продолжить.'],
  over:['Sleep timer ended','Таймер завершён'],art:['Could not load the painting. Please check your connection.','Не удалось загрузить акварель. Проверь подключение.'],
  remain:['Time left','Осталось'],again:['Return to Soundscapes','Вернуться в Фонотеку'],
+}
+
+// Before scripts load the language selector is a pair of ordinary links.
+// Once ready, translate in place to keep playback, timers and scroll position.
+export function bindEditions(change){
+ for(const link of document.querySelectorAll('a[data-lang]')){
+  link.onclick=e=>{
+   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return
+   e.preventDefault()
+   const n=Number(link.lang==='ru')
+   remember(n)
+   change(n)
+  }
+ }
 }

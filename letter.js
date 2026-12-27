@@ -1,7 +1,6 @@
-import {locale,remember,localize,player,previewLink} from './language.js?v=2'
+import {locale,bindEditions,localize,player,previewLink} from './language.js?v=3'
 import {greetings,cardLink} from './postcards.js'
 let lang=locale()
-const buttons=document.querySelectorAll('[data-lang]')
 function change(i){
  localize(i,'studio')
  document.querySelector('nav a').textContent=player[i]
@@ -17,6 +16,6 @@ function change(i){
  document.title=document.querySelector('h1').textContent+' · The Span'
  if(location.hash==='#letter')document.querySelector('#letter').scrollIntoView({behavior:'instant'})
 }
-buttons.forEach((b,i)=>b.onclick=()=>{remember(i);change(i)})
+bindEditions(change)
 change(lang)
 document.documentElement.classList.remove('translating')
