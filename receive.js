@@ -1,7 +1,7 @@
-import {locale,remember} from './language.js'
+import {locale,remember,localize,home} from './language.js?v=2'
 import {places} from './places.js'
 import {artID,decode,encode,scene} from './postcards.js'
-import {decorate} from './post.js'
+import {decorate} from './post.js?v=2'
 import {icon} from './icons.js'
 import * as audio from './audio.js'
 const $=s=>document.querySelector(s)
@@ -33,17 +33,18 @@ function controls(){
  $('#info').textContent=invalid?w('This link is incomplete. Ask for the full postcard link, including the part after #.','Ссылка неполная. Попроси прислать её целиком, вместе с частью после #.'):messages[notice]?.[lang]||''
 }
 function language(n){
- lang=n;document.documentElement.lang=n?'ru':'en'
- document.querySelectorAll('[data-lang]').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===n)))
+ lang=n;localize(n)
+ $('.brand').href=home(n);$('#studio').href=home(n)+'studio/'
+
  $('#kind').textContent=w('A sound postcard','Звуковая открытка')
  document.title=$('#kind').textContent+' · '+places[mix.place][0][lang]+' · The Span'
  decorate($('.postprint'),mix,n,mix.note)
  level.setAttribute('aria-label',w('Volume','Громкость'))
- $('#edit').textContent=invalid?w('Open Soundscapes','Открыть Soundscapes'):w('Open this mix in Soundscapes','Открыть этот микс в Soundscapes')
- $('#edit').href=invalid?'/#soundscapes':'/#mix='+encode(mix)
+ $('#edit').textContent=invalid?w('Open Soundscapes','Открыть Фонотеку'):w('Open this mix in Soundscapes','Открыть этот микс в Фонотеке')
+ $('#edit').href=home(n)+(invalid?'#soundscapes':'#mix='+encode(mix))
  $('#take').textContent=w('Save to my shelf','Сохранить на полку')
  $('#take').hidden=invalid
- if(!invalid)$('#take').href='/#keep='+encode(mix)
+ if(!invalid)$('#take').href=home(n)+'#keep='+encode(mix)
  $('#studio').textContent=w('The studio','Студия')
  $('.listenbar').hidden=invalid
  controls()
@@ -67,3 +68,4 @@ document.addEventListener('keydown',e=>{
 })
 document.querySelectorAll('[data-lang]').forEach((el,i)=>el.onclick=()=>{remember(i);language(i)})
 language(lang)
+document.documentElement.classList.remove('translating')

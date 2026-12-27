@@ -7,6 +7,10 @@
 <title>The Span · Independent Software Studio — Soundscapes</title>
 <meta name="description" content="Listen to Soundscapes by The Span. Mix twelve sounds, choose the season and light, and save a watercolour place of your own.">
 <meta property="og:title" content="The Span · Soundscapes"><meta property="og:description" content="The quiet places we carry within. Eight watercolour places to listen to in your browser.">
+<link rel="alternate" hreflang="x-default" href="https://thespan.studio/">
+<link rel="alternate" hreflang="ru" href="https://thespan.studio/ru/">
+<link rel="alternate" hreflang="en" href="https://thespan.studio/en/">
+<meta property="og:locale" content="en_GB">
 <link rel="canonical" href="https://thespan.studio/">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website"><meta property="og:url" content="https://thespan.studio/">
@@ -19,8 +23,9 @@
  {"@type":"WebApplication","@id":"https://thespan.studio/#soundscapes","name":"Soundscapes","url":"https://thespan.studio/#soundscapes","description":"An ambient sound mixer with eight watercolour places, seasons and sound postcards.","browserRequirements":"JavaScript and Web Audio","inLanguage":["en","ru"],"applicationCategory":"MultimediaApplication","operatingSystem":"Any","isAccessibleForFree":true,"creator":{"@id":"https://thespan.studio/#studio"}}
 ]}
 </script>
-<link rel="icon" href="icon.png"><link rel="preload" href="art/dawn.webp" as="image">
-<link rel="stylesheet" href="paper.css"><link rel="stylesheet" href="post.css"><script src="studio.js" type="module"></script>
+<link rel="icon" href="/icon.png"><link rel="preload" href="/art/dawn.webp" as="image">
+<link rel="stylesheet" href="/paper.css?v=2"><link rel="stylesheet" href="/post.css?v=2"><script src="/studio.js?v=2" type="module"></script>
+<script>document.documentElement.classList.add('translating')</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -29,26 +34,26 @@
 </defs></svg>
 <div class="wrap">
 <header id="top">
-<a class="brand" href="#top" aria-label="The Span"><svg><use href="#arch"/></svg><img src="name.svg" alt="The Span"></a>
-<nav><a href="#soundscapes" class="listenNav">Soundscapes</a><a href="#postcards" class="postNav" data-t="mail">Postcards</a><a href="/studio/" data-t="about">The studio</a>
+<a class="brand" href="#top" aria-label="The Span"><svg><use href="#arch"/></svg><img src="/name.svg" alt="The Span"></a>
+<nav><a href="#soundscapes" class="listenNav" data-t="player">Soundscapes</a><a href="#postcards" class="postNav" data-t="mail">Postcards</a><a data-route="studio/" href="/studio/" data-t="about">The studio</a>
 <a class="github" href="https://github.com/the-span" aria-label="The Span · GitHub" data-icon="github"><span>GitHub</span></a>
-<div class="langs"><button lang="en" data-lang="en">EN</button><span>/</span><button lang="ru" data-lang="ru">RU</button></div></nav>
+<div class="langs"><button lang="en" data-lang="en" aria-label="English" aria-pressed="true">EN</button><span>/</span><button lang="ru" data-lang="ru" aria-label="Русский" aria-pressed="false">RU</button></div><noscript><a href="/ru/">Русский</a> · <a href="/en/">English</a></noscript></nav>
 </header>
 <main>
 <section class="hero">
-<img class="dawn" src="art/dawn.webp" width="1800" height="1165" alt="" fetchpriority="high">
+<img class="dawn" src="/art/dawn.webp" width="1800" height="1165" alt="" fetchpriority="high">
 <div class="intro">
-<h1><img src="name.svg" alt="The Span"></h1>
-<p class="subtitle">Independent Software Studio</p>
+<h1><img src="/name.svg" alt="The Span"></h1>
+<p class="subtitle" data-t="studioName">Independent Software Studio</p>
 <div class="dash"><svg><use href="#star"/></svg></div>
 <p class="mission" data-t="mission">Thoughtfully crafted digital tools for a quieter, more meaningful life.</p>
 <button class="primary" id="start" data-icon="play"><span data-t="start">Listen to Soundscapes</span></button>
 </div>
 </section>
 <section id="soundscapes" tabindex="-1" aria-labelledby="title">
-<div class="divider"><svg><use href="#star"/></svg><span>The Span · Commons</span><svg><use href="#star"/></svg></div>
-<div class="heading"><div><h2 id="title">Soundscapes</h2><p data-t="tagline">The quiet places we carry within.</p></div>
-<div class="tools"><button id="sleeper" data-icon="moon" data-open="sleep"><span data-t="sleep">Timer</span></button><button data-open="shelf" data-icon="books"><span data-t="shelf">My records</span></button><button data-open="save" data-icon="save"><span data-t="save">Save</span></button><button id="post" data-open="post" data-icon="post"><span data-t="post">Postcard</span></button></div></div>
+<div class="divider"><svg><use href="#star"/></svg><span data-t="collection">The Span · Commons</span><svg><use href="#star"/></svg></div>
+<div class="heading"><div><h2 id="title"><span data-t="player">Soundscapes</span><small lang="en" hidden>Soundscapes</small></h2><p data-t="tagline">The quiet places we carry within.</p></div>
+<div class="tools"><button id="sleeper" data-icon="moon" data-open="sleep" data-label="sleep"><span data-t="sleep">Timer</span></button><button data-open="shelf" data-icon="books"><span data-t="shelf">My records</span></button><button data-open="save" data-icon="save"><span data-t="save">Save</span></button><button id="post" data-open="post" data-icon="post"><span data-t="post">Postcard</span></button></div></div>
 <div class="console">
 <div class="deck">
 <button id="picture" data-label="focus"><canvas id="land" width="887" height="443"></canvas><i data-icon="expand"></i></button>
@@ -72,13 +77,13 @@
 <div class="correspondence"><div><h2 id="postTitle" data-t="postTitle">Sound postcards</h2>
 <p data-t="send">Send someone a little time by the river. Choose the light, mix the sounds and add a few words. Or open one of these two postcards from the studio.</p>
 <button class="primary" data-open="post" data-icon="post"><span data-t="make">Make a postcard</span></button><a class="ask" href="#soundscapes" data-t="tune">Mix the sounds</a></div>
-<div class="examples"><a href="/postcards/river-spring-dawn/" id="first"><img loading="lazy" src="/views/1.jpg" width="886" height="443" alt=""><span>A library by the river</span></a>
-<a href="/postcards/atelier-autumn-dusk/" id="second"><img loading="lazy" src="/views/45.jpg" width="886" height="443" alt=""><span>The last light in the studio</span></a></div></div></section>
-<p class="credits"><a href="/studio/#letter" data-t="feedback">Write to the studio</a><span>·</span><a href="https://github.com/the-span/Soundscapes" data-icon="github" data-t="source">Open source</a><span>·</span><a href="https://github.com/the-span/Soundscapes/releases/tag/v1.1.0" data-t="mac">Mac source release</a><span>·</span><button data-open="help" data-t="help">Listening guide</button></p>
+<div class="examples"><a href="https://thespan.studio/postcards/river-spring-dawn/#v1.ARRQAAAFeAAAAAAMgAAAAAAAAAAAAAAAAAAA" id="first"><img loading="lazy" src="/views/1.jpg" width="886" height="443" alt=""><span>A library by the river</span></a>
+<a href="https://thespan.studio/postcards/atelier-autumn-dusk/#v1.LQAAAAAAAA1IAAAAABLABLAAAAAAAAAAAAAA" id="second"><img loading="lazy" src="/views/45.jpg" width="886" height="443" alt=""><span>The last light in the studio</span></a></div></div></section>
+<p class="credits"><a data-route="studio/#letter" href="/studio/#letter" data-t="feedback">Write to the studio</a><span>·</span><a href="https://github.com/the-span/Soundscapes" data-icon="github" data-t="source">Open source</a><span>·</span><a href="https://github.com/the-span/Soundscapes/releases/tag/v1.1.0" data-t="mac">Source for Mac</a><span>·</span><button data-open="help" data-t="help">Listening guide</button></p>
 </main>
-<footer><span>© 2026 The Span</span><em>Human and Artificial Intelligence in Partnership</em><a href="#top" aria-label="The Span"><svg><use href="#arch"/></svg></a></footer>
+<footer><span>© 2026 The Span</span><em data-t="signature">Human and Artificial Intelligence in Partnership</em><a href="#top" aria-label="The Span"><svg><use href="#arch"/></svg></a></footer>
 </div>
 <dialog id="modal" aria-labelledby="modalName"><div class="modalhead"><h3 id="modalName"></h3><button data-icon="close" data-label="close" id="close"></button></div><div id="content"></div></dialog>
 <dialog id="immersion" aria-labelledby="focusTitle"><canvas id="big"></canvas><div class="veil"><strong id="focusTitle"></strong><button data-step="-1" data-icon="prev" data-label="prev"></button><button id="focusPlay" data-icon="play" data-label="play"></button><button data-step="1" data-icon="next" data-label="next"></button><button data-open="light" data-label="light" data-icon="sun"></button><button id="exitFocus" data-label="close" data-icon="shrink"></button></div></dialog>
-<noscript>Soundscapes needs JavaScript to play sound. Для воспроизведения нужен JavaScript.</noscript>
+<noscript>Enable JavaScript to play sound.</noscript>
 </body></html>

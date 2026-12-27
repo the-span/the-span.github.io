@@ -111,3 +111,16 @@
  #content .dispatchActions button:first-child{flex:1 1 auto;padding:10px 8px;gap:6px}
  #content .dispatchActions button+button{flex:0 0 auto;padding-inline:5px}
 }
+.story:lang(ru) h1{letter-spacing:-.025em}
+.letter:lang(ru) p{line-height:1.63}
+.letter :is(p,h2){text-wrap:pretty}
+.letter .signature{line-height:1.48}
+@media(max-width:550px){
+ .story nav a{font-size:.875rem}
+ .story:lang(ru) h1{font-size:clamp(2rem,8.85vw,2.78rem)}
+ .letter:lang(ru) p:not(.reply){font-size:1.135rem}
+ .letter aside{gap:15px 20px}
+ .letter:lang(ru) .reply{font-size:1rem}
+ .correspondence p{max-width:30em;text-wrap:balance}
+ #postcards .ask{margin:8px auto 0;display:block;width:fit-content}
+}

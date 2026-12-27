@@ -1,3 +1,4 @@
+import {previewLink} from './language.js?v=2'
 import {places,verses} from './places.js'
 import {artID,cardLink,checkNote,hourNames,seasonNames} from './postcards.js'
 import {icon} from './icons.js'
@@ -29,28 +30,30 @@ export function compose(root,state){
   const b=document.createElement('button');b.innerHTML=icon(name);b.append(caption);b.onclick=fn
   q('.dispatchActions').append(b);return b
  }
+ let shareURL
  function manual(url){
-  if(url!==preview.href)return
+  if(!url||url!==shareURL)return
   fallback.hidden=false;fallback.value=url;fallback.focus();fallback.select()
   status.textContent=w('Select the link and copy it.','Выдели ссылку и скопируй её.')
  }
  const copy=add('copy',w('Copy link','Скопировать ссылку'),async()=>{
-  const url=preview.href
+  const url=shareURL
   try{
    await navigator.clipboard.writeText(url)
-   if(url===preview.href){status.textContent=w('Link copied','Ссылка скопирована');status.scrollIntoView({block:'nearest'})}
+   if(url===shareURL){status.textContent=w('Link copied','Ссылка скопирована');status.scrollIntoView({block:'nearest'})}
   }catch{manual(url)}
  })
  copy.className='primary'
  if(navigator.share)add('share',w('Share','Поделиться'),async()=>{
-  const url=preview.href
+  const url=shareURL
   try{await navigator.share({title:w('A sound postcard · The Span','Звуковая открытка · The Span'),url})}
   catch(e){if(e.name!=='AbortError')manual(url)}
  })
  field.oninput=()=>{
   const v=field.value.trim(),ok=checkNote(v)
   ins.textContent=v||verse;fallback.hidden=true;status.textContent=ok?'':w('Please use plain text.','Используй простой текст.')
-  if(ok)preview.href=cardLink(state,v)
+  shareURL=ok?cardLink(state,v):null
+  if(ok)preview.href=previewLink(shareURL,state.lang)
   else preview.removeAttribute('href')
   for(const b of root.querySelectorAll('button'))b.disabled=!ok
  }

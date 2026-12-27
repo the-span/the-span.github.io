@@ -1,32 +1,10 @@
-import {locale,remember} from './language.js'
-import {compose} from './post.js'
+import {locale,remember,localize,dict,previewLink} from './language.js?v=2'
+import {compose} from './post.js?v=2'
 import {cardLink,greetings,decode,hourNames as hours,seasonNames as seasons} from './postcards.js'
 import {places,tracks,verses} from './places.js'
 import {icon} from './icons.js'
 import * as audio from './audio.js'
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
-const dict={
- mail:['Postcards','Открытки'],post:['Postcard','Открытка'],postTitle:['Sound postcards','Звуковые открытки'],
- station:['The Span · Post office','Почта The Span'],feedback:['Write to the studio','Написать в студию'],
- send:['Send someone a little time by the river. Choose the light, mix the sounds and add a few words. Or open one of these two postcards from the studio.','Подари кому-нибудь несколько минут у реки. Выбери свет, настрой звук и напиши пару слов. А для начала открой одну из двух открыток из студии.'],
- make:['Make a postcard','Создать открытку'],tune:['Mix the sounds','Настроить звук'],
- badCard:['This postcard link is incomplete.','Ссылка на открытку неполная.'],
- imported:['Postcard ready. Press Play to listen.','Открытка готова. Нажми «Слушать».'],
- about:['The studio','Студия'],mission:['Thoughtfully crafted digital tools for a quieter, more meaningful life.','Цифровые инструменты, созданные с вниманием к более спокойной и осмысленной жизни.'],
- start:['Listen to Soundscapes','Слушать Soundscapes'],tagline:['The quiet places we carry within.','Тихие места, которые мы носим в себе.'],
- sleep:['Timer','Таймер'],shelf:['My records','Полка'],save:['Save','Сохранить'],mix:['Sound mixer','Звуки'],reset:['Reset','Сбросить'],
- play:['Play','Слушать'],pause:['Pause','Пауза'],focus:['View painting','Созерцание'],prev:['Previous place','Предыдущее место'],next:['Next place','Следующее место'],
- close:['Close','Закрыть'],mute:['Mute','Выключить звук'],unmute:['Unmute','Включить звук'],volume:['Volume','Громкость'],light:['Time & season','Время и сезон'],
- original:['Original','Оригинал'],help:['Listening guide','Как слушать'],source:['Open source','Открытый код'],mac:['Mac source release','Исходники для Мака'],
- hour:['Time of day','Время суток'],season:['Season','Время года'],done:['Done','Готово'],cancel:['Cancel timer','Отключить таймер'],mins:['min','мин'],
- label:['Name your record','Название пластинки'],stored:['Record saved','Пластинка сохранена'],empty:['Your shelf is empty. Choose a place and save your first mix.','Полка пока пуста. Выбери место и сохрани первую пластинку.'],
- local:['Your records stay in this browser on this device.','Пластинки хранятся в этом браузере на этом устройстве.'],remove:['Remove','Удалить'],keep:['Keep','Оставить'],confirm:['Remove this record?','Удалить пластинку?'],
- missing:['Choose at least one sound.','Добавь хотя бы один звук.'],temporary:['Storage unavailable. Changes last only until you close this page.','Хранилище недоступно. Изменения останутся до закрытия страницы.'],
- silent:['Turn up the volume and at least one sound.','Прибавь громкость и включи хотя бы один звук.'],loading:['Tuning in…','Загружаем звуки…'],error:['Unable to load audio. Check your connection and press Play again.','Звук не загрузился. Проверь подключение и нажми «Слушать» ещё раз.'],
- partial:['Some sounds could not load. Pause and play to retry.','Часть звуков не загрузилась. Нажми паузу и включи снова.'],interrupted:['Playback interrupted. Press Play to resume.','Звук прервался. Нажми «Слушать», чтобы продолжить.'],
- over:['Sleep timer ended','Таймер завершён'],art:['Could not load the painting. Please check your connection.','Не удалось загрузить акварель. Проверь подключение.'],
- remain:['Time left','Осталось'],again:['Return to Soundscapes','К проигрывателю'],
-}
 const original=[[0,0],[2,2],[1,1],[1,2],[0,0],[3,2],[1,3],[2,2]]
 const storage='the-span.soundscapes.1'
 let state={place:0,levels:places[0][2].slice(),volume:32,light:null,records:[],lang:navigator.language.toLowerCase().startsWith('ru')?1:0,chosen:null}
@@ -57,15 +35,17 @@ function label(b,str){b.setAttribute('aria-label',str);b.title=str}
 function slider(el,x){el.value=Math.round(x);el.style.setProperty('--v',el.value+'%');el.setAttribute('aria-valuetext',el.value+'%')}
 function formatLight(l){return l?word(seasons[l[0]])+' · '+word(hours[l[1]]):t('original')}
 function setLanguage(l){
- state.lang=l;document.documentElement.lang=l?'ru':'en'
- for(const a of all('[data-lang]'))press(a,a.lang===document.documentElement.lang)
+ state.lang=l;localize(l,'home')
+ label($('#sleeper'),t('sleep'))
+ $('#title small').hidden=!l
+ $('[data-t=source]').href='https://github.com/the-span/Soundscapes'+(l?'/blob/main/README.ru.md':'')
  for(const a of all('[data-t]'))a.textContent=t(a.dataset.t)
  for(const a of all('[data-label]'))label(a,t(a.dataset.label))
  for(const a of all('[data-icon]')){a.querySelector('.ic')?.remove();a.insertAdjacentHTML('afterbegin',icon(a.dataset.icon))}
  all('.place span').forEach((a,i)=>a.textContent=word(places[i][0]))
  all('.track').forEach((a,i)=>{a.querySelector('span').textContent=word(tracks[i][1]);label(a.querySelector('input'),word(tracks[i][1]))})
  all('.examples a').forEach((a,i)=>{
-  const m=greetings[i];a.href=cardLink(m);a.querySelector('span').textContent=word(m.name)
+  const m=greetings[i];a.href=previewLink(cardLink(m),l);a.querySelector('span').textContent=word(m.name)
  })
  if(msg)message(msg);render();tick()
 }
@@ -78,7 +58,7 @@ function paint(canvas,place,l){
  paintIds.set(canvas,request)
  if(!plates.has(key)){
   const img=new Image()
-  img.src='art/'+key+'.webp'
+  img.src='/art/'+key+'.webp'
   plates.set(key,img.decode().then(()=>img))
   if(plates.size>7)plates.delete(plates.keys().next().value)
  }
@@ -137,7 +117,7 @@ function volumes(){
 function render(){
  const i=state.place,l=state.light,rec=state.records.find(r=>r.id===state.chosen)
  const title=word(places[i][0])
- $('#place').textContent=rec?.name||title;$('#focusTitle').textContent=title
+ $('#place').textContent=rec?recordName(rec):title;$('#focusTitle').textContent=title
  $('#verse').textContent=rec?title:word(l?verses[i*4+l[0]]:places[i][1])
  $('#season').textContent=l?formatLight(l):t('light')
  $('#light svg').outerHTML=icon(l?['dawn','sun','dusk','moon'][l[1]]:'sun')
@@ -224,15 +204,18 @@ function lightPicker(){
  })
  $('#original').onclick=()=>apply(null);$('#content .primary').onclick=closeModal;refresh()
 }
+const autoName=m=>word(places[m.place][0])+(m.light?' · '+formatLight(m.light):'')
+const recordName=m=>m.autoTitle===true?autoName(m):m.name
 function save(){
  if(!state.levels.some(Boolean)){content.textContent=t('missing');return}
  if(blocked){content.textContent=t('temporary');return}
  content.innerHTML='<form><label for="recordName">'+t('label')+'</label><input id="recordName" maxlength="48" autocomplete="off" required autofocus><p><small>'+t('local')+'</small></p><button class="primary">'+t('save')+'</button></form>'
  const field=$('#recordName')
- field.value=word(places[state.place][0])+(state.light?' · '+formatLight(state.light):'')
+ field.value=autoName(state)
+ let edited=false;field.oninput=()=>{edited=true}
  content.firstChild.onsubmit=e=>{
   e.preventDefault();const name=field.value.trim();if(!name){field.focus();return}
-  const record={id:Date.now().toString(36),name,place:state.place,light:state.light?.slice()??null,levels:state.levels.slice()}
+  const record={id:Date.now().toString(36),name,autoTitle:!edited&&name===autoName(state),place:state.place,light:state.light?.slice()??null,levels:state.levels.slice()}
   state.records.unshift(record);state.chosen=record.id;persist();render();closeModal();message(temporaryKey())
  }
  requestAnimationFrame(()=>{field.focus();field.select()})
@@ -244,12 +227,12 @@ function shelf(){
   const row=document.createElement('div');row.className='album'
   const play=button('',()=>{select(r.place,r);closeModal()},'load')
   const pic=document.createElement('canvas');pic.dataset.small='1';paint(pic,r.place,r.light)
-  const name=document.createElement('span');name.textContent=r.name
+  const name=document.createElement('span');name.textContent=recordName(r)
   const subtitle=document.createElement('small');subtitle.textContent=word(places[r.place][0])+' · '+formatLight(r.light)
   name.append(subtitle);play.append(pic,name)
   const remove=button('',()=>{
    row.replaceChildren()
-   const question=document.createElement('span');question.textContent=t('confirm')+' '+r.name
+   const question=document.createElement('span');question.textContent=t('confirm')+' '+recordName(r)
    question.style.overflowWrap='anywhere'
    row.append(question,button(t('keep'),()=>openDialog('shelf'),''),button(t('remove'),()=>{
     state.records=state.records.filter(m=>m.id!==r.id)
@@ -257,7 +240,7 @@ function shelf(){
     persist();render();openDialog('shelf')
    },''))
   },'remove')
-  remove.innerHTML=icon('close');label(remove,t('remove')+' '+r.name)
+  remove.innerHTML=icon('close');label(remove,t('remove')+' '+recordName(r))
   row.append(play,remove);content.append(row)
  })
  const foot=document.createElement('p');foot.textContent=t(blocked?'temporary':'local');content.append(foot)
@@ -283,7 +266,7 @@ function openDialog(kind){
    ['Space plays or pauses. Left and right change places. J opens time and season, I shows the painting, S saves, L opens the shelf, T sets a timer. Esc closes the current view.','Пробел — запуск и пауза. Стрелки влево и вправо меняют место. J — время и сезон, I — созерцание, S — сохранить, L — полка, T — таймер. Esc — закрыть.'],
    ['Soundscapes needs a connection to load the artwork and sound. No microphone is used.','Для загрузки картин и звука нужен интернет. Микрофон не используется.']
   ]){const p=document.createElement('p');p.textContent=word(pair);content.append(p)}
-  content.insertAdjacentHTML('beforeend','<a href="LICENSE.txt">Soundscapes · MIT</a>')
+  content.insertAdjacentHTML('beforeend','<a href="/LICENSE.txt" hreflang="en">'+word(["Soundscapes · MIT","Лицензия MIT (на английском)"])+'</a>')
  }
  if(!modal.open)modal.showModal()
  wake()
@@ -299,6 +282,7 @@ document.addEventListener('keydown',e=>{
  if(k&&(!focus.open||k==='light'))openDialog(k)
 })
 setLanguage(locale())
+document.documentElement.classList.remove('translating')
 if(blocked)message('temporary',true)
 
 // A second tab may have saved a record while we were listening.
@@ -317,7 +301,7 @@ window.addEventListener('storage',e=>{
 function gift(){
  if(!/^#(mix|keep)=/.test(location.hash))return
  const [action,token]=location.hash.split(/=(.*)/)
- history.replaceState(null,'','/#soundscapes')
+ history.replaceState(null,'',location.pathname+location.search+'#soundscapes')
  let m
  try{m=decode(token)}catch{message('badCard',true);return}
  pause();setTimer(0)

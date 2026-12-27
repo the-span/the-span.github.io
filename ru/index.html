@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fcf6e9">
+<title>The Span · Независимая студия разработки — Фонотека</title>
+<meta name="description" content="Послушай Фонотеку The Span. Соедини звуки, выбери время года и свет, сохрани свою акварель или отправь её в звуковой открытке.">
+<meta property="og:title" content="The Span · Фонотека"><meta property="og:description" content="Тихие места, которые мы носим в себе. Восемь акварелей, которые можно услышать.">
+<link rel="alternate" hreflang="x-default" href="https://thespan.studio/">
+<link rel="alternate" hreflang="ru" href="https://thespan.studio/ru/">
+<link rel="alternate" hreflang="en" href="https://thespan.studio/en/">
+<meta property="og:locale" content="ru_RU">
+<link rel="canonical" href="https://thespan.studio/ru/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website"><meta property="og:url" content="https://thespan.studio/ru/">
+<meta property="og:site_name" content="The Span"><meta property="og:image" content="https://thespan.studio/cover.jpg">
+<meta property="og:image:alt" content="The Span · Акварельный рассвет над рекой">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://thespan.studio/cover.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","@id":"https://thespan.studio/#studio","name":"The Span","url":"https://thespan.studio/","logo":"https://thespan.studio/icon.png","sameAs":["https://github.com/the-span"]},
+ {"@type":"WebApplication","@id":"https://thespan.studio/#soundscapes","name":"Фонотека","alternateName":"Soundscapes","url":"https://thespan.studio/#soundscapes","description":"Послушай Фонотеку The Span. Соедини звуки, выбери время года и свет, сохрани свою акварель или отправь её в звуковой открытке.","browserRequirements":"JavaScript and Web Audio","inLanguage":["en","ru"],"applicationCategory":"MultimediaApplication","operatingSystem":"Any","isAccessibleForFree":true,"creator":{"@id":"https://thespan.studio/#studio"}}
+]}
+</script>
+<link rel="icon" href="/icon.png"><link rel="preload" href="/art/dawn.webp" as="image">
+<link rel="stylesheet" href="/paper.css?v=2"><link rel="stylesheet" href="/post.css?v=2"><script src="/studio.js?v=2" type="module"></script>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="arch" viewBox="0 0 80 36"><path d="M2 32 Q40 -12 78 32 M14 32 Q40 7 66 32" stroke="currentColor" fill="none" stroke-width="2.3"/><path d="M40 0 Q40 7 47 7 Q40 7 40 14 Q40 7 33 7 Q40 7 40 0" fill="#b46b22"/></symbol>
+<symbol id="star" viewBox="0 0 20 24"><path d="M10 0Q10.6 11 20 12Q10.6 13 10 24Q9.4 13 0 12Q9.4 11 10 0Z" fill="currentColor"/></symbol>
+</defs></svg>
+<div class="wrap">
+<header id="top">
+<a class="brand" href="#top" aria-label="The Span"><svg><use href="#arch"/></svg><img src="/name.svg" alt="The Span"></a>
+<nav><a href="#soundscapes" class="listenNav" data-t="player">Фонотека</a><a href="#postcards" class="postNav" data-t="mail">Открытки</a><a data-route="studio/" href="/ru/studio/" data-t="about">Студия</a>
+<a class="github" href="https://github.com/the-span" aria-label="The Span · GitHub" data-icon="github"><span>GitHub</span></a>
+<div class="langs"><button lang="en" data-lang="en" aria-label="English" aria-pressed="false">EN</button><span>/</span><button lang="ru" data-lang="ru" aria-label="Русский" aria-pressed="true">RU</button></div><noscript><a href="/ru/">Русский</a> · <a href="/en/">English</a></noscript></nav>
+</header>
+<main>
+<section class="hero">
+<img class="dawn" src="/art/dawn.webp" width="1800" height="1165" alt="" fetchpriority="high">
+<div class="intro">
+<h1><img src="/name.svg" alt="The Span"></h1>
+<p class="subtitle" data-t="studioName">Независимая студия разработки</p>
+<div class="dash"><svg><use href="#star"/></svg></div>
+<p class="mission" data-t="mission">Цифровые инструменты, созданные с вниманием к более спокойной и осмысленной жизни.</p>
+<button class="primary" id="start" data-icon="play"><span data-t="start">Слушать Фонотеку</span></button>
+</div>
+</section>
+<section id="soundscapes" tabindex="-1" aria-labelledby="title">
+<div class="divider"><svg><use href="#star"/></svg><span data-t="collection">The Span · Открытая коллекция</span><svg><use href="#star"/></svg></div>
+<div class="heading"><div><h2 id="title"><span data-t="player">Фонотека</span><small lang="en">Soundscapes</small></h2><p data-t="tagline">Тихие места, которые мы носим в себе.</p></div>
+<div class="tools"><button id="sleeper" data-icon="moon" data-open="sleep" data-label="sleep"><span data-t="sleep">Таймер</span></button><button data-open="shelf" data-icon="books"><span data-t="shelf">Моя полка</span></button><button data-open="save" data-icon="save"><span data-t="save">Сохранить</span></button><button id="post" data-open="post" data-icon="post"><span data-t="post">Открытка</span></button></div></div>
+<div class="console">
+<div class="deck">
+<button id="picture" data-label="focus"><canvas id="land" width="887" height="443"></canvas><i data-icon="expand"></i></button>
+<div class="caption"><div id="disk" aria-hidden="true"><canvas id="label" width="136" height="136"></canvas></div>
+<div class="desc"><h3 id="place"></h3><span id="verse"></span></div>
+<button id="light" data-open="light" data-icon="sun"><span id="season"></span></button></div>
+<div class="transport">
+<button data-step="-1" data-icon="prev" data-label="prev"></button>
+<button class="play" id="play" data-label="play" data-icon="play"></button>
+<button data-step="1" data-icon="next" data-label="next"></button>
+<div class="volume"><button id="mute" data-icon="volume" data-label="mute"></button><input id="master" type="range" min="0" max="100" step="1" data-label="volume"></div>
+</div></div>
+<div class="mix"><div class="mixhead"><h3 data-t="mix">Звуки</h3><button data-icon="undo" data-t="reset" id="reset">Сбросить</button></div>
+<div id="tracks"></div></div>
+</div>
+<div id="message" role="status" aria-live="polite"></div>
+<div class="places" id="places"></div>
+</section>
+<section id="postcards" aria-labelledby="postTitle">
+<div class="divider"><svg><use href="#star"/></svg><span data-t="station">Почта The Span</span><svg><use href="#star"/></svg></div>
+<div class="correspondence"><div><h2 id="postTitle" data-t="postTitle">Звуковые открытки</h2>
+<p data-t="send">Подари кому-нибудь несколько минут у реки. Выбери свет, настрой звук и напиши пару слов. А для начала открой одну из двух открыток из студии.</p>
+<button class="primary" data-open="post" data-icon="post"><span data-t="make">Создать открытку</span></button><a class="ask" href="#soundscapes" data-t="tune">Настроить звук</a></div>
+<div class="examples"><a href="https://thespan.studio/postcards/river-spring-dawn/#v1.ARRQAAAFeAAAAAAMgAAAAAAAAAAAAAAAAAAA" id="first"><img loading="lazy" src="/views/1.jpg" width="886" height="443" alt=""><span>Библиотека у воды</span></a>
+<a href="https://thespan.studio/postcards/atelier-autumn-dusk/#v1.LQAAAAAAAA1IAAAAABLABLAAAAAAAAAAAAAA" id="second"><img loading="lazy" src="/views/45.jpg" width="886" height="443" alt=""><span>Последний свет в мастерской</span></a></div></div></section>
+<p class="credits"><a data-route="studio/#letter" href="/ru/studio/#letter" data-t="feedback">Написать в студию</a><span>·</span><a href="https://github.com/the-span/Soundscapes/blob/main/README.ru.md" data-icon="github" data-t="source">Открытый код</a><span>·</span><a href="https://github.com/the-span/Soundscapes/releases/tag/v1.1.0" data-t="mac">Исходники для Мака</a><span>·</span><button data-open="help" data-t="help">Как слушать</button></p>
+</main>
+<footer><span>© 2026 The Span</span><em data-t="signature">Человек и искусственный интеллект. В партнёрстве.</em><a href="#top" aria-label="The Span"><svg><use href="#arch"/></svg></a></footer>
+</div>
+<dialog id="modal" aria-labelledby="modalName"><div class="modalhead"><h3 id="modalName"></h3><button data-icon="close" data-label="close" id="close"></button></div><div id="content"></div></dialog>
+<dialog id="immersion" aria-labelledby="focusTitle"><canvas id="big"></canvas><div class="veil"><strong id="focusTitle"></strong><button data-step="-1" data-icon="prev" data-label="prev"></button><button id="focusPlay" data-icon="play" data-label="play"></button><button data-step="1" data-icon="next" data-label="next"></button><button data-open="light" data-label="light" data-icon="sun"></button><button id="exitFocus" data-label="close" data-icon="shrink"></button></div></dialog>
+<noscript>Для воспроизведения звука включи JavaScript.</noscript>
+</body></html>
