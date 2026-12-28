@@ -1,0 +1,163 @@
+/* The Span · The Listening Room */
+.studioDoors{display:flex;align-items:center;gap:6px 23px;flex-wrap:wrap;margin:15px 0 0 4px;order:4}
+.studioDoors a{display:inline-flex;align-items:center;gap:7px;min-height:36px;margin:0;font:italic 1.06rem var(--serif);color:var(--ink)}
+.studioDoors a:hover{color:var(--gold)}
+.studioDoors .snow-link{color:#885024}
+#picture i{display:flex;width:auto;height:36px;gap:7px;padding:0 12px;border-radius:20px;font:500 .82rem var(--ui);background:#102e41c9}
+#picture i .ic{width:15px}
+#immersion{--cream:#fff5e0;--amber:#ffdb97;--night:#0b2232;--side:clamp(24px,4.7vw,92px);color:var(--cream);background:var(--night);isolation:isolate;margin:0;overscroll-behavior:none;outline:0}
+#immersion button{color:inherit;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;border-radius:30px}
+#immersion button:hover{color:var(--amber);background:#fff2da16}
+#immersion :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+#watercolours,#watercolours div,.roomChrome{position:absolute;inset:0}
+#watercolours div{display:grid;place-items:center;isolation:isolate;overflow:hidden;background:var(--night)}
+#watercolours div:before{content:"";position:absolute;inset:-12%;z-index:-1;background:var(--wash) center / cover;filter:blur(58px) saturate(.82);opacity:.56}
+#watercolours img{position:absolute;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;pointer-events:none}
+#watercolours{cursor:pointer}
+.roomChrome{display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;transition:opacity 1.15s ease;text-shadow:0 2px 12px #0214238f}
+.roomChrome button,.roomChrome input{pointer-events:auto}
+#immersion.quiet,#immersion.quiet #watercolours{cursor:none}
+#immersion.quiet .roomChrome{opacity:0}
+#immersion.quiet .roomChrome *{pointer-events:none}
+.roomHead,.roomFoot{padding-inline:max(var(--side),env(safe-area-inset-left)) max(var(--side),env(safe-area-inset-right))}
+.roomHead{display:flex;align-items:center;justify-content:space-between;padding-top:max(env(safe-area-inset-top),clamp(18px,4.5vh,60px));padding-bottom:clamp(48px,12vh,130px);background:linear-gradient(#071c2edb,#091d2d87 48%,transparent)}
+.roomMark,.roomActions,.roomActions button,.roomMusic,.roomLevels>div,.roomCaption button,.roomLevels button{display:flex;align-items:center}
+.roomMark{gap:17px}
+.roomMark>svg{width:58px;height:29px;color:var(--amber)}
+.roomMark span{display:block;font:500 .72rem/1.1 var(--sans);text-transform:uppercase;letter-spacing:.33em;color:var(--amber)}
+.roomMark em{display:block;font:italic clamp(18px,1.75vw,30px)/1.2 var(--serif);margin-top:5px}
+.roomActions{gap:10px;font-size:.92rem;font-variant-numeric:tabular-nums}
+#immersion .roomActions button{background:#10293973;box-shadow:inset 0 0 0 1px #fff4d73d;backdrop-filter:blur(12px)}
+#immersion .roomActions button:hover{background:#142c40cc}
+#roomClock{gap:9px;padding:0 16px}
+#roomClock .ic{color:var(--amber)}
+.roomFoot{padding-top:clamp(80px,16vh,180px);padding-bottom:max(env(safe-area-inset-bottom),clamp(18px,4.3vh,70px));position:absolute;bottom:0;left:0;right:0;display:grid;align-items:center;grid-template-columns:1fr auto 1fr;row-gap:clamp(16px,3.8vh,64px);background:linear-gradient(transparent,#071c2e9e 34%,#081d30e0 66%,#081e2eee)}
+#immersion #roomSeason,#immersion #roomTempo{gap:9px;font-size:.9rem;letter-spacing:.02em;padding-inline:8px;margin-inline:-8px;color:var(--amber)}
+#roomSeason .ic,#roomTempo .ic{width:17px}
+#roomSeason b,#roomTempo b{font:1rem/1 var(--ui);margin-bottom:5px}
+#focusTitle{font:400 clamp(38px,4vw,86px)/1.06 var(--serif);letter-spacing:-.035em;color:inherit;text-wrap:balance}
+#roomVerse{font:italic clamp(16px,1.37vw,27px)/1.36 var(--serif);color:#fff3dc;margin-top:8px;text-wrap:balance}
+.roomMusic{gap:clamp(12px,1.6vw,34px);justify-content:center}
+#immersion #focusPlay{background:var(--cream);width:clamp(62px,5.25vw,94px);aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 6px #fff2ce13,0 0 0 7px #fff4cc48,0 2px 28px #06182642;color:#11344a}
+#immersion #focusPlay:hover{background:var(--amber)}
+#focusPlay .ic{width:39%;height:39%}
+.roomMusic .ic{width:25px;height:25px}
+.roomLevels{justify-self:end}
+.roomLevels>div{gap:4px;margin-left:-12px}
+#immersion #roomVolume{width:clamp(116px,11vw,205px);height:44px;background:linear-gradient(to right,#ffe1a6 var(--v),#fff6df4a var(--v)) no-repeat center / 100% 3px}
+#roomVolume::-webkit-slider-thumb{background:#ffdfaa;width:12px;height:12px;border:0}
+#roomVolume::-moz-range-thumb{background:#ffdfaa;border:0}
+.dayPath{position:relative;grid-column:1/-1}
+.orbit{height:1px;background:linear-gradient(90deg,#fbd2ad,#fff2bf 29%,#edbb98 55%,#a8b8de 77%,#d19c87);position:relative}
+.orbit i{position:absolute;left:var(--pos);top:50%;width:9px;height:9px;transform:translate(-50%,-50%) rotate(45deg);background:#fff4cf;box-shadow:0 0 13px 3px #ffd68d91}
+#hours{display:grid;grid-template-columns:repeat(4,1fr)}
+#immersion #hours button{justify-content:flex-start;gap:9px;position:relative;text-shadow:inherit;margin-top:3px;padding:5px 0 0;border-radius:0;font-size:.86rem;color:#e5e9e9}
+#hours button:before{content:"";position:absolute;left:0;top:-7px;height:7px;width:1px;background:#ffe8b5}
+#immersion #hours button[aria-pressed=true],#immersion #hours button:hover{background:none;color:var(--amber)}
+#roomSettings{position:absolute;right:var(--side);top:50%;transform:translateY(-50%);width:min(418px,calc(100% - var(--side)*2));padding:22px 26px;color:var(--cream);background:#0b2233f5;border:1px solid #ffebc252;box-shadow:0 12px 64px #07172666;backdrop-filter:blur(22px);border-radius:24px;max-height:88dvh;overflow:auto}
+#roomSettings h3{margin:5px 0 15px;text-align:left;font:1.55rem var(--serif)}
+#roomSettings>button:first-child{position:absolute;top:10px;right:10px}
+#roomSettings>div{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:0 0 20px}
+#roomSettings>div button{font-size:.87rem;background:#fff2d812;border-radius:10px}
+#roomSettings>div button:nth-child(5){grid-column:1/-1}
+#roomSettings>div button[aria-pressed=true]{color:var(--night);background:var(--cream)}
+#roomSettings p{font-size:.89rem;line-height:1.5;color:#e3ddcf;margin-top:5px}
+#roomSettings .followSun{gap:10px;text-align:left;font-size:.94rem;justify-content:start;padding:0 3px}
+.followSun:before{content:"";width:32px;height:18px;border-radius:10px;flex:none;background:radial-gradient(circle at 9px,#efe6d6 5px,transparent 6px),#50616c}
+.followSun[aria-pressed=true]:before{background:radial-gradient(circle at 23px,#133247 5px,transparent 6px),var(--amber)}
+#roomNotice:not(:empty){position:absolute;top:19%;background:var(--night);border-radius:16px;max-width:90%;padding:12px 20px;text-align:center;pointer-events:none}
+@media(max-width:980px){
+ .roomFoot{grid-template-columns:1fr auto 1fr}
+ .roomMusic{gap:6px}
+ .roomMark{gap:10px}
+ .roomMark>svg{width:40px}
+ #focusTitle{font-size:clamp(30px,4.4vw,40px)}
+ #roomVerse{font-size:16px}
+ .studioDoors{gap:0 14px}
+ .studioDoors a{font-size:1rem}
+}
+@media(max-width:760px){
+ .studioDoors{justify-content:center;margin:10px auto 0}
+ .roomActions{gap:5px}
+ .roomMark em{font-size:1.08rem}
+ .roomMark span{font-size:.62rem}
+ #roomClock{padding:0 10px}
+ #roomSettings{left:50%;transform:translate(-50%,-50%);padding:19px}
+ #roomSettings>div{gap:5px}
+ #roomSettings>div button{font-size:.81rem}
+}
+@media(max-width:680px) and (orientation:portrait){
+ #immersion{--side:5vw}
+ .roomHead{padding-bottom:8vh}
+ .roomMark>svg{display:none}
+ .roomMark em{max-width:10em;line-height:1.14;text-wrap:balance}
+ .roomFoot{grid-template-columns:1fr 1fr;row-gap:1.1vh;padding-top:8vh;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+ .roomCaption{grid-column:1/-1;text-align:center}
+ #focusTitle{font-size:clamp(28px,4.3vh,40px)}
+ #roomVerse{margin-top:4px;font-size:16px}
+ .roomMusic{grid-row:3;grid-column:1/-1;gap:20px}
+ #immersion #focusPlay{width:52px}
+ .roomLevels{display:contents}
+ .roomLevels>div{grid-area:4/2;justify-self:end}
+ #immersion #roomVolume{width:min(25vw,140px)}
+ #immersion #roomTempo{grid-area:4/1;justify-self:start}
+ #immersion #roomTempo,#immersion #roomSeason{font-size:.82rem;gap:6px}
+ #hours button{flex-direction:column}
+ #immersion #hours button{gap:3px;font-size:.75rem;align-items:start}
+ .dayPath{grid-row:2;margin:13px 0}
+ #hours .ic{width:16px;height:16px}
+ #watercolours img{height:76%}
+}
+@media(max-width:370px),(max-height:720px) and (orientation:portrait){
+ #roomVerse{display:none}
+ .roomMark em{font-size:1rem}
+ .roomActions{gap:3px}
+ #roomClock{font-size:.76rem;padding:0 8px;gap:4px}
+}
+@media(orientation:landscape) and (max-height:620px){
+ #immersion{--side:4vw}
+ .roomHead{padding-top:max(7px,env(safe-area-inset-top));padding-bottom:38px}
+ .roomFoot{padding-bottom:max(5px,env(safe-area-inset-bottom));padding-top:46px;row-gap:12px}
+ #roomVerse,.roomMark svg{display:none}
+ .roomMusic{gap:5px}
+ #immersion #focusPlay{width:48px}
+ #focusTitle{font-size:clamp(24px,4vw,34px)}
+ #immersion #roomSeason,#immersion #roomTempo{min-height:33px;font-size:.79rem;gap:4px}
+ #immersion #hours button{min-height:34px;padding-top:2px;font-size:.77rem}
+ #immersion #roomVolume{width:15vw}
+}
+@media(max-width:565px) and (orientation:landscape){
+ .roomMark svg,#roomVerse,#roomTempo .ic,#roomSeason .ic,.roomCaption b,.roomLevels b{display:none}
+ #focusTitle{font-size:1.25rem}
+ .roomMusic{gap:0}
+ #immersion .roomMusic button{min-width:34px}
+ #immersion #focusPlay{width:42px}
+ #immersion #roomSeason,#immersion #roomTempo{font-size:.72rem}
+}
+/* Keep the inscription above the complete painting on tall phones. */
+@media(max-aspect-ratio:3/4) and (max-width:680px){
+ #watercolours img{height:90%}
+ .roomFoot{position:static;align-self:stretch;padding-top:6vh;row-gap:clamp(8px,2vh,24px)}
+ .roomCaption{position:absolute;top:calc(22.5dvh - 12.5vw + 5.2dvh);transform:translateY(-50%);left:3vw;right:3vw}
+ #focusTitle{font-size:clamp(28px,5.1dvh,52px)}
+ .roomLevels>div{grid-area:3/2}
+ #immersion #roomTempo{grid-area:3/1}
+ .roomMusic{grid-row:2}
+ .dayPath{grid-row:1}
+ #roomVerse{display:block;font-size:clamp(15px,2.1dvh,21px)}
+ #roomVerse,#focusTitle{text-shadow:0 2px 8px #081628b3}
+ #roomSeason{background:#0b22333d}
+}
+@media(max-aspect-ratio:3/4) and (max-height:690px){
+ #roomVerse{display:none}
+ .roomFoot{row-gap:7px}
+ .dayPath{margin:5px 0}
+ .roomCaption{top:calc(22.5dvh - 12.5vw + 6dvh)}
+ #immersion #roomSeason{min-height:32px}
+}
+@media(max-width:365px){
+ #roomSettings{padding:15px 12px}
+ #roomSettings>div button{font-size:.76rem}
+ #immersion #roomTempo{font-size:.77rem;white-space:nowrap}
+ .roomMark em{max-width:8.6em}
+}

@@ -82,7 +82,7 @@ export const dict={
  about:['The studio','Студия'],mission:['Thoughtfully crafted digital tools for a quieter, more meaningful life.','Цифровые инструменты, созданные с вниманием к более спокойной и осмысленной жизни.'],
  start:['Listen to Soundscapes','Слушать Фонотеку'],tagline:['The quiet places we carry within.','Тихие места, которые мы носим в себе.'],
  sleep:['Timer','Таймер'],shelf:['My records','Моя полка'],save:['Save','Сохранить'],mix:['Sound mixer','Звуки'],reset:['Reset','Сбросить'],
- play:['Play','Слушать'],pause:['Pause','Пауза'],focus:['View painting','Созерцание'],prev:['Previous place','Предыдущее место'],next:['Next place','Следующее место'],
+ play:['Play','Слушать'],pause:['Pause','Пауза'],room:['The Listening Room','Комната для слушания'],focus:['Open the Listening Room','Открыть Комнату для слушания'],prev:['Previous place','Предыдущее место'],next:['Next place','Следующее место'],
  close:['Close','Закрыть'],mute:['Mute','Выключить звук'],unmute:['Unmute','Включить звук'],volume:['Volume','Громкость'],light:['Time & season','Время и сезон'],
  original:['Original','Оригинал'],help:['Listening guide','Как слушать'],source:['Open source','Открытый код'],mac:['Source for Mac','Исходники для Мака'],
  hour:['Time of day','Время суток'],season:['Season','Время года'],done:['Done','Готово'],cancel:['Cancel timer','Отключить таймер'],mins:['min','мин'],

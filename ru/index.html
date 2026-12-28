@@ -25,7 +25,8 @@
 ]}
 </script>
 <link rel="icon" href="/icon.png"><link rel="preload" href="/art/dawn.webp" as="image">
-<link rel="stylesheet" href="/paper.css?v=4"><link rel="stylesheet" href="/post.css?v=4"><script src="/studio.js?v=5" type="module"></script>
+<link rel="stylesheet" href="/paper.css?v=4"><link rel="stylesheet" href="/post.css?v=4"><script src="/studio.js?v=6" type="module"></script>
+<link rel="stylesheet" href="/room.css?v=1">
 
 <script type="module" src="/visitor-light.js"></script>
 </head>
@@ -51,7 +52,8 @@
 <div class="dash"><svg><use href="#star"/></svg></div>
 <p class="mission" data-t="mission">Цифровые инструменты, созданные с вниманием к более спокойной и осмысленной жизни.</p>
 <button class="primary" id="start" data-icon="play"><span data-t="start">Слушать Фонотеку</span></button>
-<a class="snow-link" data-route="winter/" href="/ru/winter/"><span aria-hidden="true">✧</span> <span data-t="winter">Зимние письма</span> <span aria-hidden="true">→</span></a>
+<div class="studioDoors"><a class="roomDoor" href="#listening-room"><svg width="28" height="22" aria-hidden="true"><use href="#arch"/></svg><span data-t="room">Комната для слушания</span></a>
+<a class="snow-link" data-route="winter/" href="/ru/winter/"><span aria-hidden="true">✧</span> <span data-t="winter">Зимние письма</span> <span aria-hidden="true">→</span></a></div>
 </div>
 </section>
 <section id="soundscapes" tabindex="-1" aria-labelledby="title">
@@ -60,7 +62,7 @@
 <div class="tools"><button id="sleeper" data-icon="moon" data-open="sleep" data-label="sleep"><span data-t="sleep">Таймер</span></button><button data-open="shelf" data-icon="books"><span data-t="shelf">Моя полка</span></button><button data-open="save" data-icon="save"><span data-t="save">Сохранить</span></button><button id="post" data-open="post" data-icon="post"><span data-t="post">Открытка</span></button></div></div>
 <div class="console">
 <div class="deck">
-<button id="picture" data-label="focus"><canvas id="land" width="887" height="443"></canvas><i data-icon="expand"></i></button>
+<button id="picture" data-label="focus"><canvas id="land" width="887" height="443"></canvas><i data-icon="expand"><span data-t="room">Комната для слушания</span></i></button>
 <div class="caption"><div id="disk" aria-hidden="true"><canvas id="label" width="136" height="136"></canvas></div>
 <div class="desc"><h3 id="place"></h3><span id="verse"></span></div>
 <button id="light" data-open="light" data-icon="sun"><span id="season"></span></button></div>
@@ -89,6 +91,40 @@
 <footer><span>© 2026 The Span</span><em data-t="signature">Человек и искусственный интеллект. В партнёрстве.</em><a href="#top" aria-label="The Span"><svg><use href="#arch"/></svg></a></footer>
 </div>
 <dialog id="modal" aria-labelledby="modalName"><div class="modalhead"><h3 id="modalName"></h3><button data-icon="close" data-label="close" id="close"></button></div><div id="content"></div></dialog>
-<dialog id="immersion" aria-labelledby="focusTitle"><canvas id="big"></canvas><div class="veil"><strong id="focusTitle"></strong><button data-step="-1" data-icon="prev" data-label="prev"></button><button id="focusPlay" data-icon="play" data-label="play"></button><button data-step="1" data-icon="next" data-label="next"></button><button data-open="light" data-label="light" data-icon="sun"></button><button id="exitFocus" data-label="close" data-icon="shrink"></button></div></dialog>
+<dialog id="immersion" aria-labelledby="roomName focusTitle">
+<div id="watercolours" aria-hidden="true"></div>
+<div class="roomChrome">
+ <div class="roomHead">
+  <div class="roomMark"><svg aria-hidden="true"><use href="#arch"/></svg><div><span>The Span</span><em id="roomName" data-t="room">Комната для слушания</em></div></div>
+  <div class="roomActions">
+   <button id="roomClock" data-open="sleep" data-icon="moon" data-label="sleep"><span></span></button>
+   <button id="fillScreen" hidden></button>
+   <button id="exitFocus" data-label="close" data-icon="close"></button>
+  </div>
+ </div>
+ <div class="roomFoot">
+  <div class="roomCaption">
+   <button id="roomSeason" aria-expanded="false" aria-controls="roomSettings"></button>
+   <h2 id="focusTitle"></h2>
+   <p id="roomVerse"></p>
+  </div>
+  <div class="roomMusic">
+   <button id="roomPrev" data-icon="prev" data-label="prev"></button>
+   <button id="focusPlay" data-icon="play" data-label="play"></button>
+   <button id="roomNext" data-icon="next" data-label="next"></button>
+  </div>
+  <div class="roomLevels">
+   <button id="roomTempo" aria-expanded="false" aria-controls="roomSettings"></button>
+   <div><button id="roomMute"></button><input id="roomVolume" type="range" min="0" max="100" step="1" data-label="volume"></div>
+  </div>
+  <div class="dayPath" role="group" data-label="hour">
+   <div class="orbit" aria-hidden="true"><i></i></div>
+   <div id="hours"></div>
+  </div>
+ </div>
+</div>
+<section id="roomSettings" hidden></section>
+<div id="roomNotice" role="status"></div>
+</dialog>
 <noscript>Для воспроизведения звука включи JavaScript.</noscript>
 </body></html>

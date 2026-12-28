@@ -97,3 +97,14 @@ export function stop(){
   timeout=setTimeout(()=>{if(!active)ctx.suspend().catch(()=>{})},120)
  }
 }
+
+// Time of day can only attenuate existing voices. Never start a new load,
+// invalidate an in-flight decode, or emit another playback event for a ramp.
+export function drift(levels,time){
+ if(!active)return
+ target=levels.slice()
+ levels.forEach((value,i)=>{
+  const voice=files.get(i)?.node
+  if(voice&&value>0)set(voice.gain,value/100,time)
+ })
+}

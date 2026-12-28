@@ -1,16 +1,17 @@
-import {locale,bindEditions,localize,dict,previewLink} from './language.js?v=4'
+import {locale,bindEditions,localize,dict,previewLink} from './language.js?v=5'
+import {listeningRoom} from './room.js?v=1'
 import {compose} from './post.js?v=3'
 import {cardLink,greetings,decode,hourNames as hours,seasonNames as seasons} from './postcards.js'
 import {places,tracks,verses} from './places.js'
 import {icon} from './icons.js'
-import * as audio from './audio.js'
+import * as audio from './audio.js?v=2'
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 const original=[[0,0],[2,2],[1,1],[1,2],[0,0],[3,2],[1,3],[2,2]]
 const storage='the-span.soundscapes.1'
 let state={place:0,levels:places[0][2].slice(),volume:32,light:null,records:[],lang:navigator.language.toLowerCase().startsWith('ru')?1:0,chosen:null}
 const inRange=(x,max)=>Number.isInteger(x)&&x>=0&&x<=max
 const valid=m=>m&&inRange(m.place,7)&&Array.isArray(m.levels)&&m.levels.length===12&&m.levels.every(x=>Number.isFinite(x)&&x>=0&&x<=100)&&(m.light===null||Array.isArray(m.light)&&m.light.length===2&&m.light.every(x=>inRange(x,3)))
-let blocked=false,playing=false,deadline=0,msg='',msgTimer,hideTimer,lastVolume=32
+let blocked=false,playing=false,deadline=0,msg='',msgTimer,lastVolume=32
 try{
  const raw=localStorage.getItem(storage)
  if(raw){
@@ -23,7 +24,7 @@ let back=state.levels.map(x=>x||54)
 const word=pair=>pair[state.lang],t=k=>word(dict[k])
 function message(key,hold=false){
  clearTimeout(msgTimer);msg=key;$('#message').textContent=key?t(key):''
- if(key&&!hold)msgTimer=setTimeout(()=>message(''),4500)
+ room?.notice(key);if(key&&!hold)msgTimer=setTimeout(()=>message(''),4500)
 }
 function persist(){
  if(blocked)return
@@ -94,12 +95,15 @@ function select(i,rec=null){
  render();sync(.39)
 }
 function step(n){select((state.place+n+8)%8)}
-function sync(time=.019){audio.update(state.levels,state.volume,time);persist()}
+let room
+const listeningLevels=()=>focus.open?room.levels():state.levels
+function sync(time=.019){audio.update(listeningLevels(),state.volume,time);persist()}
 function showPlay(){
  document.body.classList.toggle('playing',playing)
  for(const id of ['#play','#focusPlay']){
   const b=$(id),key=playing?'pause':'play';label(b,t(key));b.innerHTML=icon(key)
  }
+ room?.playChanged(playing)
  $('#start span').textContent=t(playing?'again':'start')
  $('#start svg').outerHTML=icon(playing?'volume':'play')
 }
@@ -117,27 +121,28 @@ function volumes(){
 function render(){
  const i=state.place,l=state.light,rec=state.records.find(r=>r.id===state.chosen)
  const title=word(places[i][0])
- $('#place').textContent=rec?recordName(rec):title;$('#focusTitle').textContent=title
+ $('#place').textContent=rec?recordName(rec):title
  $('#verse').textContent=rec?title:word(l?verses[i*4+l[0]]:places[i][1])
  $('#season').textContent=l?formatLight(l):t('light')
  $('#light svg').outerHTML=icon(l?['dawn','sun','dusk','moon'][l[1]]:'sun')
- for(const el of [$('#land'),$('#label'),...(focus.open?[$('#big')]:[])])paint(el,i,l)
+ for(const el of [$('#land'),$('#label')])paint(el,i,l)
  all('.place').forEach((a,n)=>{press(a,n===i);paint(a.querySelector('canvas'),n,l)})
  volumes();showPlay()
 }
 function pause(){playing=false;audio.stop();showPlay();message('')}
 async function toggle(){
  if(playing)return pause()
- if(!state.volume||!state.levels.some(Boolean)){message('silent');return}
+ if(!state.volume||!listeningLevels().some(Boolean)){message('silent');return}
  if(deadline&&Date.now()>=deadline)setTimer(0)
  playing=true;showPlay()
- try{await audio.begin(state.levels,state.volume,status=>{
+ try{await audio.begin(listeningLevels(),state.volume,status=>{
   if(playing&&(!status||status==='partial'))counted('listen')
   if(status==='error'||status==='interrupted')pause()
   if(status||['loading','silent','partial'].includes(msg))message(status,true)
  })}catch{pause();message('error',true)}
 }
 function tick(){
+ room?.clock(deadline)
  if(!deadline)return
  const sec=Math.max(0,Math.ceil((deadline-Date.now())/1000))
  if(sec===0){setTimer(0);pause();message('over');return}
@@ -150,7 +155,7 @@ function setTimer(minutes){
 }
 setInterval(tick,500);document.addEventListener('visibilitychange',tick)
 window.addEventListener('pagehide',()=>{pause();setTimer(0)})
-function volume(v){state.volume=v;if(v)lastVolume=v;volumes();sync()}
+function volume(v){state.volume=v;if(v)lastVolume=v;volumes();sync();room?.volume()}
 $('#mute').onclick=()=>volume(state.volume?0:lastVolume)
 $('#master').oninput=e=>volume(+e.target.value)
 for(const [i,[name]] of tracks.entries()){
@@ -171,14 +176,15 @@ $('#start').onclick=()=>{if(!playing)toggle();if(location.hash!=='#soundscapes')
 $('#play').onclick=$('#focusPlay').onclick=toggle
 bindEditions(n=>{setLanguage(n);persist()})
 for(const b of all('[data-step]'))b.onclick=()=>step(+b.dataset.step)
-function wake(){clearTimeout(hideTimer);focus.classList.remove('hide');if(focus.open&&!modal.open)hideTimer=setTimeout(()=>focus.classList.add('hide'),3200)}
-$('#picture').onclick=()=>{
- focus.showModal();focus.focus();render();wake()
+room=listeningRoom({state,word,t,label,slider,original,focus,modal,toggle,volume,drift:audio.drift,
+ mute:()=>$('#mute').click(),update:time=>audio.update(listeningLevels(),state.volume,time),
+ playing:()=>playing,deadline:()=>deadline})
+$('#picture').onclick=()=>room.open()
+$('.roomDoor').onclick=e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+ e.preventDefault();room.open()
 }
-$('#exitFocus').onclick=()=>focus.close()
-focus.onpointermove=focus.onpointerdown=wake
-focus.onclose=()=>clearTimeout(hideTimer)
-modal.onclose=wake
+modal.onclose=()=>room.wake()
 function closeModal(){modal.close()}
 $('#close').onclick=closeModal
 modal.onclick=e=>{
@@ -248,7 +254,7 @@ function shelf(){
 }
 function sleep(){
  content.innerHTML='<p>'+word(['The sound fades over the final ten seconds. The clock keeps running while paused.','Звук плавно стихнет за последние десять секунд. На паузе таймер продолжит отсчёт.'])+'</p><div class="grid"></div>'
- for(const n of [1,5,10,15,20,30,45,60])$('#content .grid').append(button(n+' '+t('mins'),()=>{setTimer(n);closeModal()}))
+ for(const n of [1,5,10,15,20,25,30,45,60,90,120,180])$('#content .grid').append(button(n+' '+t('mins'),()=>{setTimer(n);closeModal()}))
  if(deadline)content.append(button(t('cancel'),()=>{setTimer(0);closeModal()},'primary'))
 }
 function openDialog(kind){
@@ -261,26 +267,30 @@ function openDialog(kind){
  if(kind==='help'){
   for(const pair of [
    ['Press play. Choose a place below the player. Tap a sound’s name to mute or restore it, or drag its slider.','Включи звук и выбери место под проигрывателем. Нажми на название звука, чтобы выключить или вернуть его. Ползунок меняет громкость.'],
-   ['Choose the time and season to change the light and the mix. Tap the painting to hide the desk. Move the pointer or touch the screen to bring the controls back.','Выбери время и сезон, чтобы поменять свет и звучание. Нажми на акварель для созерцания. Коснись экрана или пошевели мышью, чтобы вернуть управление.'],
+   ['Choose the time and season to change the light and the mix. Open the Listening Room from the painting. Press play to let the light and sounds change. Tap the painting to hide or show controls. Choose the length of a day or hold the light.','Выбери время и сезон, чтобы поменять свет и звучание. Нажми на акварель и включи воспроизведение в Комнате для слушания. Свет и звуки будут меняться. Выбери длину дня или останови свет. Касание картины прячет и возвращает управление.'],
    ['Save keeps a new copy. Pick a record from your shelf to restore the mix. Your shelf stays in this browser, separate from the Mac app. Clearing site data removes it.','Сохранение создаёт новую пластинку. На полке можно вернуть её звук и акварель. Полка хранится в браузере отдельно от приложения для Мака. При очистке данных сайта она удалится.'],
    ['Postcard makes a link to this painting and mix. Add a short note if you wish. Anyone with the link can read it. Keep the entire link, including the part after #.','Открытка создаёт ссылку на акварель и микс. Можно добавить записку. Её прочитает любой, у кого есть ссылка. Копируй ссылку целиком, включая часть после #.'],
-   ['Space plays or pauses. Left and right change places. J opens time and season, I shows the painting, S saves, L opens the shelf, T sets a timer. Esc closes the current view.','Пробел — запуск и пауза. Стрелки влево и вправо меняют место. J — время и сезон, I — созерцание, S — сохранить, L — полка, T — таймер. Esc — закрыть.'],
+   ['Space plays or pauses. Left and right change places. J opens time and season, I opens the Listening Room, S saves, L opens the shelf, T sets a timer. In the Room, F toggles full screen and H hides the controls. Esc closes the current view.','Пробел — запуск и пауза. Стрелки влево и вправо меняют место. J — время и сезон, I — Комната для слушания, S — сохранить, L — полка, T — таймер. В Комнате F открывает полный экран, H прячет управление. Esc — закрыть.'],
    ['Soundscapes needs a connection to load the artwork and sound. No microphone is used.','Для загрузки картин и звука нужен интернет. Микрофон не используется.']
   ]){const p=document.createElement('p');p.textContent=word(pair);content.append(p)}
   content.insertAdjacentHTML('beforeend','<a href="/LICENSE.txt" hreflang="en">'+word(["Soundscapes · MIT","Лицензия MIT (на английском)"])+'</a>')
  }
  if(!modal.open)modal.showModal()
- wake()
+ room.wake()
 }
 for(const btn of all('[data-open]'))btn.onclick=()=>openDialog(btn.dataset.open)
 document.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey||modal.open||e.target.matches('input,textarea,select')||e.repeat)return
- if(focus.open)wake()
+ if(focus.open){
+  room.key(e)
+  if(e.code==='KeyT')openDialog('sleep')
+  return
+ }
  if(e.code==='Space'&&!e.target.closest('button,a')){e.preventDefault();toggle()}
  if(e.code==='ArrowRight'||e.code==='ArrowLeft'){e.preventDefault();step(e.code==='ArrowRight'?1:-1)}
- if(e.code==='KeyI')focus.open?focus.close():$('#picture').click()
+ if(e.code==='KeyI')$('#picture').click()
  const k={KeyJ:'light',KeyL:'shelf',KeyS:'save',KeyT:'sleep'}[e.code]
- if(k&&(!focus.open||k==='light'))openDialog(k)
+ if(k)openDialog(k)
 })
 setLanguage(locale())
 document.documentElement.classList.remove('translating')
@@ -300,6 +310,8 @@ window.addEventListener('storage',e=>{
 // A gift only becomes a record on the guest’s shelf after explicit confirmation.
 // Import the sound, never the sender's note, volume, title or timer.
 function gift(){
+ if(location.hash==='#listening-room'){room.open();return}
+ if(focus.open)room.leave()
  if(!/^#(mix|keep)=/.test(location.hash))return
  const [action,token]=location.hash.split(/=(.*)/)
  history.replaceState(null,'',location.pathname+location.search+'#soundscapes')
