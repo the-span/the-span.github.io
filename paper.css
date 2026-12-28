@@ -191,3 +191,17 @@ footer em,.heading p,.desc,.signature,.subtitle{text-wrap:balance}
  nav{gap:8px}.brand{gap:5px}
  .divider svg{display:none}
 }
+
+/* Studio channels */
+#top .youtube{gap:8px}
+@media(max-width:1040px){
+ #top .youtube span,#top .github span{display:none}
+ #top .youtube,#top .github{min-width:36px;justify-content:center}
+ #top nav{gap:clamp(8px,2vw,20px)}
+ #top .youtube{margin-left:clamp(-12px,-1vw,-4px)}
+}
+@media(min-width:761px) and (max-width:855px){#top nav{gap:10px}}
+@media(min-width:551px) and (max-width:605px){#top .brand svg{display:none}}
+@media(max-width:460px){#top .brand svg{display:none}}
+@media(max-width:420px){#top nav{gap:6px}#top .youtube{margin-left:0}}
+@media(max-width:390px){#top .github{display:none}}
