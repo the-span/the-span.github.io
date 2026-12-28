@@ -67,6 +67,7 @@ export function localize(n,section){
  for(const link of document.querySelectorAll('[data-route]'))link.href=home(n)+link.dataset.route
 }
 export const dict={
+ journal:['Journal','Журнал'],issue:['The Journal · № 01','Журнал · № 01'],riverStory:['How a River Began','Как начиналась река'],readStory:['Read the issue','Читать выпуск'],
  winter:['Winter Letters','Зимние письма'], winterOpen:['Open the collection →','Открыть коллекцию →'],
  winterNumber:['Collection № 01 · Winter 2026–27','Коллекция № 01 · Зима 2026–27'],
  winterSub:['Three watercolours to listen to and send to someone you miss.','Три акварели, которые можно услышать и отправить тому, по кому скучаешь.'],

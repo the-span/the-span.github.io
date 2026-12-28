@@ -1,4 +1,4 @@
-import {locale,bindEditions,localize,dict,previewLink} from './language.js?v=5'
+import {locale,bindEditions,localize,dict,previewLink} from './language.js?v=6'
 import {listeningRoom} from './room.js?v=1'
 import {compose} from './post.js?v=3'
 import {cardLink,greetings,decode,hourNames as hours,seasonNames as seasons} from './postcards.js'

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ru">
+<title>Журнал · The Span</title><subtitle>Иллюстрированный журнал студии The Span о том, как мы придумываем наши программы.</subtitle>
+<id>https://thespan.studio/ru/journal/</id><link rel="self" href="https://thespan.studio/ru/journal/feed.xml"/><link href="https://thespan.studio/ru/journal/"/>
+<updated>2026-12-28T22:09:00+05:00</updated><author><name>The Span</name></author>
+<entry><title>Как начиналась река</title><id>https://thespan.studio/ru/journal/how-a-river-began/</id><link href="https://thespan.studio/ru/journal/how-a-river-began/"/><updated>2026-12-28T22:09:00+05:00</updated><summary>Картина заняла всё окно, а река потеряла берега. История одной маленькой правки и трёх звуков.</summary></entry>
+</feed>
