@@ -29,7 +29,10 @@
 <link rel="stylesheet" href="/room.css?v=1">
 
 <script type="module" src="/visitor-light.js"></script>
-</head>
+<style>
+.nightDoor{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 5%;margin:1.6em auto 2.5em;color:#fff4d8;background:linear-gradient(90deg,rgba(8,24,49,.97),rgba(8,24,49,.6) 40%,transparent 73%,rgba(8,24,49,.55)),url(/midnight.jpg) 52% 64%/cover;border-radius:4px;text-shadow:0 1px 5px #061832;font:1.1em var(--sans)}
+.nightDoor:hover{color:#ffda8b}.nightDoor strong{font:normal clamp(27px,3vw,45px) var(--serif)}.nightDoor small{display:block;color:#ffdc94;letter-spacing:.18em;font:12px var(--sans);margin-bottom:5px}.nightDoor i{font:30px var(--serif)}html[lang=ru] .nightDoor [lang=en],html[lang=en] .nightDoor [lang=ru]{display:none}
+</style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="arch" viewBox="0 0 80 36"><path d="M2 32 Q40 -12 78 32 M14 32 Q40 7 66 32" stroke="currentColor" fill="none" stroke-width="2.3"/><path d="M40 0 Q40 7 47 7 Q40 7 40 14 Q40 7 33 7 Q40 7 40 0" fill="#b46b22"/></symbol>
@@ -59,6 +62,7 @@
 <a class="snow-link" data-route="winter/" href="/ru/winter/"><span aria-hidden="true">✧</span> <span data-t="winter">Зимние письма</span> <span aria-hidden="true">→</span></a></div>
 </div>
 </section>
+<a class="nightDoor" data-route="midnight/" href="/ru/midnight/"><span><small>2026　✦　2027</small><strong lang="ru">Полночь на Каме</strong><strong lang="en">Midnight on the Kama</strong></span><i aria-hidden="true">→</i></a>
 <section id="soundscapes" tabindex="-1" aria-labelledby="title">
 <div class="divider"><svg><use href="#star"/></svg><span data-t="collection">The Span · Открытая коллекция</span><svg><use href="#star"/></svg></div>
 <div class="heading"><div><h2 id="title"><span data-t="player">Фонотека</span><small lang="en">Soundscapes</small></h2><p data-t="tagline">Тихие места, которые мы носим в себе.</p></div>

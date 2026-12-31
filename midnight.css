@@ -1,0 +1,30 @@
+*{box-sizing:border-box}html{background:#07162e;color:#fff4db;font-family:Optima,"Avenir Next","Segoe UI",sans-serif}body{margin:0}main{isolation:isolate;position:relative;overflow:hidden;height:100vh;height:100dvh;min-height:475px;background:linear-gradient(#0b1936,#0c2040 60%,#061328)}
+#kama{position:absolute;z-index:-3;top:66%;left:58%;width:max(100%,min(177.75vh,194vw));width:max(100%,min(177.75dvh,194vw));transform:translate(-58%,-66%);mask-image:linear-gradient(transparent,#000 14%,#000 85%,transparent);pointer-events:none}
+canvas,main:after{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;z-index:-2}
+main:after{content:"";z-index:-1;background:linear-gradient(#05132866,transparent 16%,transparent 73%,#041126cc 86%,#031026f5)}
+header,footer{position:absolute;left:0;right:0}header,.brand,nav,.actions,button,.date{display:flex;align-items:center}header{justify-content:space-between;padding:max(env(safe-area-inset-top),3vh) 5vw 0}
+a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer;min-height:44px;background:transparent;border:none;touch-action:manipulation}
+a:hover,button:hover{color:#ffdc95}a:focus-visible,button:focus-visible{outline:2px solid #ffd889;outline-offset:3px}
+.brand{text-transform:uppercase;letter-spacing:.23em;font:16px Georgia,serif;gap:14px}
+nav{letter-spacing:.12em;font-size:13px}nav a{padding:14px 10px;color:#c5d3e2}nav i,nav [aria-current=page]{color:#ffdc95}
+section{position:absolute;top:26%;transform:translateY(-50%);width:100%;text-align:center;text-shadow:0 2px 12px #041327}
+.date,.actions,button{justify-content:center}.date{gap:17px;font-size:clamp(12px,1.5vh,17px);letter-spacing:.26em;color:#ffdd9c}.date b{font-weight:500}.date:before,.date:after{content:"";height:1px;width:50px;background:linear-gradient(90deg,transparent,#c6a363)}.date:after{transform:rotate(180deg)}
+h1{font:400 min(11vh,11vw)/1.05 Georgia,"Times New Roman",serif;margin:.12em auto .2em;letter-spacing:-.03em}
+#caption,#hint{font:italic clamp(16px,2.4vh,24px)/1.35 Georgia,serif}#caption{color:#e6e8ed}
+#clock{font:clamp(19px,3.8vh,44px)/1.1 Georgia,serif;letter-spacing:.1em;color:#ffdd9c;margin-top:1.55vh;font-variant-numeric:tabular-nums}
+footer{text-align:center;bottom:max(4vh,env(safe-area-inset-bottom));padding:0 10px}#hint{font-size:clamp(15px,2vh,20px);color:#e4e6ec;margin-bottom:1.6vh}
+.actions{gap:10px;flex-wrap:wrap}
+button{border:1px solid #ffffff59;background:#0b1c34ad;padding:0 21px;gap:9px;border-radius:32px;font-size:16px}
+button:hover{background:#122c48}#preview{background:#fae4b7;color:#132440;border-color:#ffe6b8}#preview:hover{background:#ffeeca}
+[hidden],.on,[aria-pressed=true] .off{display:none}[aria-pressed=true] .on{display:block}
+.arrived h1{font-size:min(7vh,5.7vw);max-width:90%;text-wrap:balance;line-height:1.1;margin:.35em auto}
+.arrived #caption{color:#ffda8b;font-size:min(5vh,6vw);letter-spacing:.12em}
+@media(max-aspect-ratio:4/5){
+section{top:29%}h1{font-size:16vw;margin:.22em auto}.arrived h1{font-size:10vw;max-width:80%}
+header{padding-top:max(env(safe-area-inset-top),12px)}.brand{font-size:14px;gap:9px}.brand svg{width:38px}
+#caption{font-size:17px}#clock{font-size:26px}
+footer{bottom:max(5vh,env(safe-area-inset-bottom))}button{padding:0 13px;font-size:15px}.actions{gap:7px}#skip{position:absolute;bottom:calc(100% + 10px);background:#06162ded}#hint{max-width:310px;margin:0 auto 14px;text-shadow:0 1px 5px #051329}main:after{background:linear-gradient(transparent 71%,#041227e6 83%)}
+}
+@media(max-height:650px){section{top:27%}footer{bottom:2vh}#hint{font-size:14px;margin-bottom:6px}#clock{margin-top:5px;font-size:20px}button{min-height:39px;font-size:14px;padding:0 12px}h1{font-size:min(10vh,14vw)}.arrived h1{font-size:min(6vh,8vw)}.date{gap:9px}.date svg{height:20px}}
+@media(max-height:474px) and (orientation:landscape){main{min-height:310px}#kama{width:100%}header{padding-top:2px}h1{margin:.06em auto}section{top:26%}#hint{display:none}footer{bottom:1.5vh}.brand{font-size:12px}.brand svg{display:none}}
+@media(prefers-reduced-motion:no-preference){.arrived h1{animation:dawn 1.8s ease-out}@keyframes dawn{from{opacity:0;transform:translateY(10px)}}}
